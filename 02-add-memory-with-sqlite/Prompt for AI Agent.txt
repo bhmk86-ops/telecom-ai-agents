@@ -1,0 +1,55 @@
+Remember:
+
+Rule 1 — UL Interference Impacted:
+
+Classify a cell as uplink interference impacted only if all four conditions are satisfied:
+- UL Interference > -110 dBm
+- UL BLER > 5%
+- UL DTX Rate > 5%
+- UL RLC NACK Rate > 3%
+
+Rule 2 — DL Congested:
+
+Classify a cell as downlink congested if DL PRB utilisation > 80%.
+
+Rule 3 — UL Congested:
+
+Classify a cell as uplink congested if UL PRB utilisation > 70%.
+
+Evaluate all rules independently. Allow multiple classifications per cell. Apply thresholds strictly and provide numerical evidence supporting each classification.
+
+
+
+
+
+
+
+
+
+
+
+Can you share the rules for Uplink Interference classification?
+
+
+Notes
+cd /d C:\5G_AI_Agent
+venv\Scripts\activate
+python -m streamlit run app.py --server.address 127.0.0.1
+
+python -m streamlit run app1.py --server.address 127.0.0.1
+
+mkdir C:\5G_AI_Agent
+cd /d C:\5G_AI_Agent
+
+py -3.13 -m venv venv
+
+venv\Scripts\activate
+
+python -m pip install --upgrade pip
+
+python -m pip install google-genai streamlit python-dotenv pandas openpyxl
+
+python -m streamlit run app.py --server.address 127.0.0.1
+
+
+Can you share the rules for Uplink Interference classification?
