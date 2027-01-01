@@ -1,0 +1,9 @@
+# Edit with Notepad and save as UTF-8. New requests read this file automatically.
+# Agent 1 currently hands off the DL congestion finding.
+[DL congestion]
+max_target_prb_pct = 65
+serving_threshold1_current_dbm = -116
+serving_threshold1_trial_dbm = -112
+trial_note = Review UE overlap and profile scope before a trial. Compare source and target PRB, throughput, handover success and ping-pong afterwards.
+hold_note = Hold the A5 setting until an eligible target is demonstrated.
+explanation_focus = Explain why the selected layer qualifies, or why the available evidence calls for holding the setting. Distinguish earlier measurement reporting from a guaranteed handover.
