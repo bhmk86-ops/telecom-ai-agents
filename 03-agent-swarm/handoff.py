@@ -140,9 +140,21 @@ def requests(chat=None, cell=None):
 def recommend(cell, snapshot):
     rule, ceiling, before, after = read_policy()
     relations = [r for r in csv_rows(DATA / "relations.csv") if r["source"] == cell]
+    source_values = ", ".join(f"{v:g}%" for v in snapshot["loads"][cell])
+    source_evidence = (f"{cell} DL PRB: {source_values} ({window_description(snapshot)}). "
+                       f"The Analyst flags source load above {SOURCE_LIMIT:g}%.")
+    if not relations:
+        decision = (f"Conditional A5 trial for {cell}: if its serving A5 threshold 1 is "
+                    f"{before:g} dBm, trial {after:g} dBm (+{after-before:g} dB) on an eligible "
+                    "inter-layer relation. Both parameter values come from optimizer_rules.txt.")
+        context = (f"No source row for {cell} in data/relations.csv. Its current setting, "
+                   f"target cell and target layer are unknown. The {ceiling:g}% ceiling is for "
+                   "a target neighbour when one is identified.")
+        focus = ("Explain the conditional trial as written. The baseline is assumed from the rulebook. "
+                 "Do not name a neighbour or band. Keep the source threshold and target ceiling distinct.")
+        return "\n\n".join([decision, source_evidence, context]), focus
     measurements = csv_rows(DATA / "neighbour_measurements.csv") if snapshot["times"] else []
-    lines = [f"Rule: DL congestion · target ceiling {ceiling:g}%. {cell} | DL PRB utilisation {snapshot['loads'][cell]}% · "
-             f"{window_description(snapshot)}."]
+    lines = [f"{source_evidence} Target-neighbour DL PRB ceiling: {ceiling:g}%."]
     eligible = []
     seen = set()
     for r in relations:
@@ -207,8 +219,7 @@ def recommend(cell, snapshot):
                      f"retain neighbour threshold 2 at {threshold2:g} dBm. This can allow earlier "
                      f"measurement reporting. {rule['trial_note']}")
     else:
-        lines.append(rule["hold_note"] + " " + ("No eligible target in this window." if relations
-                                                else "No source relation in the configuration."))
+        lines.append(rule["hold_note"] + " No eligible target in this window.")
     return "\n\n".join(lines), rule["explanation_focus"]
 
 
