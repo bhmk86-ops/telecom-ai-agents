@@ -1,0 +1,4 @@
+source,target,source_layer,target_layer,enabled,event,metric,threshold1_dbm,threshold2_dbm,hysteresis_db
+ABC4,ABC8,n78,n28,1,A5,RSRP,-116,-105,2
+ABC4,ABC9,n78,n28,1,A5,RSRP,-116,-105,2
+ABC12,ABC9,n78,n28,1,A5,RSRP,-116,-105,2
